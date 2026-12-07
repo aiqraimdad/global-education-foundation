@@ -8,11 +8,11 @@ import { consultationOptions, type ConsultationOption } from "@/lib/site";
 
 gsap.registerPlugin(useGSAP);
 
-/** Arc the options fan out along (degrees; 90 = straight up, 0 = right). Bottom-left FAB → up/right quarter. */
-const ANGLES = [90, 58, 26];
+/** Arc the options fan out along (degrees; 90 = straight up, 180 = left). Bottom-right FAB → up/left quarter. */
+const ANGLES = [90, 122, 154];
 
 /**
- * Floating "Book a Consultation" button (bottom-left) that opens a GSAP-animated radial menu.
+ * Floating "Book a Consultation" button (bottom-right) that opens a GSAP-animated radial menu.
  */
 export function ConsultationFab() {
   const [open, setOpen] = useState(false);
@@ -89,9 +89,9 @@ export function ConsultationFab() {
         onClick={() => setOpen(false)}
       />
 
-      <div className="fixed bottom-4 left-4 z-50 sm:bottom-6 sm:left-6">
+      <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
         {/* Radial options: positioned on the centre of the "+" circle, then flung out by GSAP */}
-        <ul id="consultation-menu" aria-label="Consultation topics" className="absolute top-1/2 left-7 sm:left-8">
+        <ul id="consultation-menu" aria-label="Consultation topics" className="absolute top-1/2 right-7 sm:right-8">
           {consultationOptions.map((option) => (
             <li
               key={option.href}
@@ -116,7 +116,7 @@ export function ConsultationFab() {
           aria-expanded={open}
           aria-controls="consultation-menu"
           onClick={() => setOpen((v) => !v)}
-          className="relative inline-flex items-center gap-2 rounded-full bg-amber-400 py-2 pr-5 pl-2 text-sm font-semibold text-navy-900 shadow-xl shadow-black/25 ring-1 ring-black/5 transition-colors hover:bg-amber-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:pr-6 sm:text-base"
+          className="relative inline-flex flex-row-reverse items-center gap-2 rounded-full bg-amber-400 py-2 pr-2 pl-5 text-sm font-semibold text-navy-900 shadow-xl shadow-black/25 ring-1 ring-black/5 transition-colors hover:bg-amber-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:pl-6 sm:text-base"
         >
           <span className="grid size-10 place-items-center rounded-full bg-navy-900 text-amber-400 sm:size-12">
             <svg data-radial-icon viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden>

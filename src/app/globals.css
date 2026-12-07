@@ -6,7 +6,7 @@
   --color-navy-700: #1d3b72;
   --color-cream: #faf7f0;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -22,4 +22,9 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Raleway ships old-style numerals by default; use lining figures for stats/dates. */
+.font-display {
+  font-variant-numeric: lining-nums;
 }

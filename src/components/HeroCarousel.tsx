@@ -121,7 +121,7 @@ export function HeroCarousel({ slides }: Props) {
             {/* Legibility overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/40 to-navy-900/20" />
 
-            <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-32 sm:px-6 sm:pb-36 lg:px-8 lg:pb-40">
+            <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-44 sm:px-6 sm:pb-36 lg:px-8 lg:pb-40">
               <div
                 className={`max-w-2xl transition-all delay-300 duration-700 ${
                   active ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
@@ -148,8 +148,8 @@ export function HeroCarousel({ slides }: Props) {
       })}
 
       {/* Controls */}
-      <div className="absolute inset-x-0 bottom-8 z-20 mx-auto flex max-w-7xl items-center justify-end gap-4 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
+      <div className="absolute inset-x-0 bottom-24 z-20 mx-auto sm:bottom-8 flex max-w-7xl items-center justify-start gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center" role="tablist" aria-label="Choose slide">
           {slides.map((slide, i) => (
             <button
               key={slide.src}
@@ -158,7 +158,7 @@ export function HeroCarousel({ slides }: Props) {
               aria-selected={i === index}
               aria-label={`Go to slide ${i + 1}: ${slide.title}`}
               onClick={() => setIndex(i)}
-              className="group grid h-8 place-items-center"
+              className="group grid h-11 min-w-11 place-items-center"
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${
