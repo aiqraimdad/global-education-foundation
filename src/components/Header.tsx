@@ -51,7 +51,7 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="rounded-full px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+                  className="rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap text-white/90 2xl:px-3 transition hover:bg-white/10 hover:text-white"
                 >
                   {item.label}
                 </Link>

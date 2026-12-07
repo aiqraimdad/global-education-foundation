@@ -148,7 +148,7 @@ export function HeroCarousel({ slides }: Props) {
       })}
 
       {/* Controls */}
-      <div className="absolute inset-x-0 bottom-8 z-20 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-x-0 bottom-8 z-20 mx-auto flex max-w-7xl items-center justify-end gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
           {slides.map((slide, i) => (
             <button

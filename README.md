@@ -16,10 +16,11 @@ npm run build
 
 | What | File |
 | --- | --- |
-| Nav items, hero slides, site name, consultation link | `src/lib/site.ts` |
+| Nav items, hero slides, radial menu options, loop panels | `src/lib/site.ts` |
 | Header (desktop nav + mobile menu) | `src/components/Header.tsx` |
 | Hero carousel (video + images) | `src/components/HeroCarousel.tsx` |
-| "Book a Consultation" floating button | `src/components/ConsultationFab.tsx` |
+| "Book a Consultation" GSAP radial menu (Curriculum, EdTech, Books) | `src/components/ConsultationFab.tsx` |
+| Infinite looping panels (GSAP) | `src/components/LoopingPanels.tsx` |
 | Homepage | `src/app/page.tsx` |
 | "Coming soon" page for unbuilt routes | `src/app/not-found.tsx` |
 
