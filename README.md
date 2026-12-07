@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Global Education Foundation — Website
 
-## Getting Started
+Next.js 16 (App Router, TypeScript, Tailwind CSS v4), deployed to Vercel via GitHub Actions.
 
-First, run the development server:
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Nav items, hero slides, site name, consultation link | `src/lib/site.ts` |
+| Header (desktop nav + mobile menu) | `src/components/Header.tsx` |
+| Hero carousel (video + images) | `src/components/HeroCarousel.tsx` |
+| "Book a Consultation" floating button | `src/components/ConsultationFab.tsx` |
+| Homepage | `src/app/page.tsx` |
+| "Coming soon" page for unbuilt routes | `src/app/not-found.tsx` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Replacing placeholders
 
-## Learn More
+- **Hero video:** drop your file in `public/videos/` and update `src` in `heroSlides` (`src/lib/site.ts`). Keep it a compressed MP4 (H.264, ideally < 10 MB); add a `poster` image for faster first paint.
+- **Hero images:** put images in `public/images/` and use paths like `/images/slide-1.jpg`. Once no remote images remain, delete `images.remotePatterns` from `next.config.ts`.
+- The placeholder video is MDN's CC0 sample clip; placeholder photos are from Unsplash.
 
-To learn more about Next.js, take a look at the following resources:
+## CI/CD
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`.github/workflows/ci-cd.yml`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Every push & PR** → lint, typecheck, production build.
+2. **Pull requests** → if checks pass, deploy a Vercel **preview** and comment the URL on the PR.
+3. **Push to `main`** → if checks pass, deploy to Vercel **production**.
 
-## Deploy on Vercel
+Deploys are gated on CI, so Vercel's own Git auto-deploy is disabled in `vercel.json` to avoid double deployments.
+Dependabot keeps npm packages and Actions up to date weekly.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment setup (one-time)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. `npx vercel login` then `npx vercel link` in this folder (creates `.vercel/project.json`).
+2. Create a token at https://vercel.com/account/tokens.
+3. Add three repo secrets (Settings → Secrets and variables → Actions), or with the GitHub CLI:
+
+```bash
+gh secret set VERCEL_TOKEN        # paste the token
+gh secret set VERCEL_ORG_ID       --body "<orgId from .vercel/project.json>"
+gh secret set VERCEL_PROJECT_ID   --body "<projectId from .vercel/project.json>"
+```
+
+Until the secrets exist, the deploy jobs skip with a notice and CI still runs.
