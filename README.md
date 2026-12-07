@@ -20,7 +20,7 @@ npm run build
 | Header (desktop nav + mobile menu) | `src/components/Header.tsx` |
 | Hero carousel (video + images) | `src/components/HeroCarousel.tsx` |
 | "Book a Consultation" GSAP radial menu (Curriculum, EdTech, Books) | `src/components/ConsultationFab.tsx` |
-| Infinite looping panels (GSAP) | `src/components/LoopingPanels.tsx` |
+| Full-screen infinite looping panels (GSAP Observer) | `src/components/FullPagePanels.tsx` |
 | Homepage | `src/app/page.tsx` |
 | "Coming soon" page for unbuilt routes | `src/app/not-found.tsx` |
 

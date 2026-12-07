@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Raleway } from "next/font/google";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { ConsultationFab } from "@/components/ConsultationFab";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1b3a",
+  themeColor: "#fff8f0",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -24,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-navy-900"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
         >
           Skip to content
         </a>
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
         <ConsultationFab />
       </body>
     </html>

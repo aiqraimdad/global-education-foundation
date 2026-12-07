@@ -85,7 +85,7 @@ export function ConsultationFab() {
       <div
         data-radial-backdrop
         aria-hidden
-        className="invisible fixed inset-0 z-40 bg-navy-900/40 opacity-0 backdrop-blur-[2px]"
+        className="invisible fixed inset-0 z-40 bg-ink/30 opacity-0 backdrop-blur-[2px]"
         onClick={() => setOpen(false)}
       />
 
@@ -102,7 +102,7 @@ export function ConsultationFab() {
                 href={option.href}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className="-mt-9 -ml-9 flex size-[72px] flex-col items-center justify-center gap-1 rounded-full bg-white text-[11px] font-semibold text-navy-900 shadow-xl shadow-black/25 ring-1 ring-navy-900/10 transition-colors hover:bg-amber-300 focus-visible:outline-3 focus-visible:outline-amber-400 sm:size-20 sm:-mt-10 sm:-ml-10 sm:text-xs"
+                className="-mt-9 -ml-9 flex size-[72px] flex-col items-center justify-center gap-1 rounded-full bg-white text-[11px] font-semibold text-ink shadow-xl shadow-ink/20 ring-1 ring-ink/10 transition-colors hover:bg-lavender-mid focus-visible:outline-3 focus-visible:outline-lavender-deep sm:size-20 sm:-mt-10 sm:-ml-10 sm:text-xs"
               >
                 <OptionIcon icon={option.icon} />
                 {option.label}
@@ -116,9 +116,9 @@ export function ConsultationFab() {
           aria-expanded={open}
           aria-controls="consultation-menu"
           onClick={() => setOpen((v) => !v)}
-          className="relative inline-flex flex-row-reverse items-center gap-2 rounded-full bg-amber-400 py-2 pr-2 pl-5 text-sm font-semibold text-navy-900 shadow-xl shadow-black/25 ring-1 ring-black/5 transition-colors hover:bg-amber-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:pl-6 sm:text-base"
+          className="relative inline-flex flex-row-reverse items-center gap-2 rounded-full bg-peach-mid py-2 pr-2 pl-5 text-sm font-semibold text-ink shadow-xl shadow-ink/20 ring-1 ring-ink/5 transition-colors hover:bg-peach-deep focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lavender-deep sm:pl-6 sm:text-base"
         >
-          <span className="grid size-10 place-items-center rounded-full bg-navy-900 text-amber-400 sm:size-12">
+          <span className="grid size-10 place-items-center rounded-full bg-ink text-peach-mid sm:size-12">
             <svg data-radial-icon viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden>
               <path strokeLinecap="round" d="M12 5v14M5 12h14" />
             </svg>

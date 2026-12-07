@@ -72,7 +72,7 @@ export function HeroCarousel({ slides }: Props) {
     <section
       aria-roledescription="carousel"
       aria-label="Highlights"
-      className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-navy-900"
+      className="relative h-[100dvh] min-h-[520px] w-full overflow-hidden bg-ink"
       onKeyDown={onKeyDown}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
@@ -119,7 +119,7 @@ export function HeroCarousel({ slides }: Props) {
             )}
 
             {/* Legibility overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/40 to-navy-900/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-lavender-deep/10" />
 
             <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-44 sm:px-6 sm:pb-36 lg:px-8 lg:pb-40">
               <div
@@ -127,7 +127,7 @@ export function HeroCarousel({ slides }: Props) {
                   active ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 }`}
               >
-                <h1 className="font-display text-4xl leading-tight font-semibold text-white sm:text-5xl lg:text-6xl">
+                <h1 data-hero-title className="font-display text-4xl leading-tight font-semibold text-white sm:text-5xl lg:text-6xl">
                   {slide.title}
                 </h1>
                 <p className="mt-4 text-lg text-white/85 sm:text-xl">{slide.subtitle}</p>
@@ -135,7 +135,7 @@ export function HeroCarousel({ slides }: Props) {
                   <Link
                     href={slide.cta.href}
                     tabIndex={active ? 0 : -1}
-                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 font-semibold text-navy-900 transition hover:bg-amber-300"
+                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-peach-mid px-6 py-3 font-semibold text-ink transition hover:bg-peach-deep"
                   >
                     {slide.cta.label}
                     <span aria-hidden>→</span>
@@ -162,7 +162,7 @@ export function HeroCarousel({ slides }: Props) {
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  i === index ? "w-10 bg-amber-400" : "w-5 bg-white/50 group-hover:bg-white/80"
+                  i === index ? "w-10 bg-peach-mid" : "w-5 bg-white/50 group-hover:bg-white/80"
                 }`}
               />
             </button>

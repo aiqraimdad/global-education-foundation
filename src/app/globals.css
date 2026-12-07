@@ -1,17 +1,35 @@
 @import "tailwindcss";
 
+/* Pastel theme */
 @theme {
-  --color-navy-900: #0b1b3a;
-  --color-navy-800: #132a55;
-  --color-navy-700: #1d3b72;
-  --color-cream: #faf7f0;
+  --color-ink: #2b2a4c;
+  --color-cream: #fff8f0;
+  --color-lavender: #eee9fb;
+  --color-lavender-mid: #d9cff7;
+  --color-lavender-deep: #6a58b8;
+  --color-mint: #e3f5ec;
+  --color-mint-mid: #bfe8d4;
+  --color-peach: #ffe9df;
+  --color-peach-mid: #f6b8a3;
+  --color-peach-deep: #f3a48b;
+  --color-sky: #e4f0fb;
+  --color-sky-mid: #c4dff6;
+  --color-blush: #fbe6ee;
+  --color-blush-mid: #f5c6d8;
+  --color-butter: #fff4cc;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--color-cream);
-  color: var(--color-navy-900);
+  color: var(--color-ink);
+}
+
+/* Raleway ships old-style numerals by default; use lining figures for stats/dates. */
+.font-display {
+  font-variant-numeric: lining-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22,9 +40,4 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Raleway ships old-style numerals by default; use lining figures for stats/dates. */
-.font-display {
-  font-variant-numeric: lining-nums;
 }

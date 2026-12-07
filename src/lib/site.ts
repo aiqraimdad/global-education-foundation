@@ -30,19 +30,6 @@ export const consultationOptions: ConsultationOption[] = [
   { label: "Books", href: "/consultation/books", icon: "books" },
 ];
 
-export type LoopPanel = { title: string; tag: string; href: string; image: string };
-
-/** Panels in the infinitely looping strip on the homepage. */
-export const loopPanels: LoopPanel[] = [
-  { tag: "About Us", title: "Who we are", href: "/#about-us", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900" },
-  { tag: "School for Entrepreneurs", title: "From Idea to Launch", href: "/#school-for-entrepreneurs", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900" },
-  { tag: "School for Entrepreneurs", title: "Manufacturing", href: "/#manufacturing", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900" },
-  { tag: "Human Intelligence", title: "Critical thinking", href: "/#human-intelligence", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900" },
-  { tag: "Fast Forward for School", title: "Future-ready schools", href: "/#fast-forward-for-school", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=900" },
-  { tag: "Blogs", title: "Ideas & insights", href: "/#blogs", image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900" },
-  { tag: "Contact Us", title: "Let's talk", href: "/#contact-us", image: "https://images.unsplash.com/photo-1588072432836-e10032774350?w=900" },
-];
-
 export type HeroSlide =
   | {
       type: "video";

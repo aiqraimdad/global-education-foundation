@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FullPagePanels, type Panel } from "@/components/FullPagePanels";
 import { HeroCarousel } from "@/components/HeroCarousel";
-import { LoopingPanels } from "@/components/LoopingPanels";
-import { heroSlides, loopPanels, siteConfig } from "@/lib/site";
+import { heroSlides, navItems, siteConfig } from "@/lib/site";
 
 // TODO: all copy below is sample text — replace with final content.
 
@@ -13,31 +13,27 @@ const stats = [
 ];
 
 const bootcampStages = [
-  { step: "01", title: "Ideate", body: "Spot real problems in your community and shape them into opportunities." },
-  { step: "02", title: "Validate", body: "Talk to users, test assumptions and prove there's demand before you build." },
-  { step: "03", title: "Build", body: "Prototype a minimum viable product with mentors and a supportive cohort." },
-  { step: "04", title: "Launch", body: "Pitch on Demo Day, get your first customers and plan what comes next." },
+  { step: "01", title: "Ideate", body: "Spot real problems and shape them into opportunities." },
+  { step: "02", title: "Validate", body: "Test assumptions and prove demand before you build." },
+  { step: "03", title: "Build", body: "Prototype an MVP with mentors and your cohort." },
+  { step: "04", title: "Launch", body: "Pitch on Demo Day and win your first customers." },
 ];
 
 const manufacturingPoints = [
-  "Rapid prototyping with 3D printing, laser cutting and electronics",
-  "Design for manufacture: materials, costing and quality",
-  "Sourcing, supply chains and working with local makers",
+  "Rapid prototyping: 3D printing, laser cutting, electronics",
+  "Design for manufacture: materials, costing, quality",
+  "Sourcing, supply chains and local makers",
   "Small-batch production and scaling responsibly",
 ];
 
 const thinkingSteps = [
   { title: "Question", body: "Ask what is really being claimed, by whom, and why." },
-  { title: "Analyse", body: "Break problems down, separate facts from assumptions, and look for patterns." },
-  { title: "Evaluate", body: "Weigh evidence, spot bias and logical fallacies, and consider other viewpoints." },
-  { title: "Decide", body: "Reach reasoned conclusions — and stay open to changing your mind." },
+  { title: "Analyse", body: "Separate facts from assumptions and look for patterns." },
+  { title: "Evaluate", body: "Weigh evidence, spot bias and consider other viewpoints." },
+  { title: "Decide", body: "Reach reasoned conclusions — and stay open to new evidence." },
 ];
 
-const humanSkills = [
-  { title: "Creativity", body: "Generating original ideas and connecting concepts across disciplines." },
-  { title: "Empathy & collaboration", body: "Understanding others and working well in diverse teams." },
-  { title: "Communication", body: "Expressing ideas clearly and persuasively, in writing and in person." },
-];
+const humanSkills = ["Creativity", "Empathy & collaboration", "Communication"];
 
 const fastForwardSteps = [
   { title: "Assess", body: "A diagnostic of your school's teaching, technology and culture." },
@@ -49,7 +45,6 @@ const blogPosts = [
   {
     slug: "why-critical-thinking-matters",
     title: "Why critical thinking matters more than ever in the age of AI",
-    excerpt: "When answers are instant, the ability to question them becomes the most valuable skill a student can have.",
     date: "Dec 2, 2026",
     tag: "Human Intelligence",
     image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
@@ -57,7 +52,6 @@ const blogPosts = [
   {
     slug: "from-idea-to-launch",
     title: "From idea to launch: lessons from our first bootcamp cohort",
-    excerpt: "Twelve weeks, thirty founders and one Demo Day. Here's what our students learned about building something real.",
     date: "Nov 18, 2026",
     tag: "School for Entrepreneurs",
     image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900",
@@ -65,38 +59,57 @@ const blogPosts = [
   {
     slug: "future-ready-schools",
     title: "Five signs your school is ready to fast-forward",
-    excerpt: "A practical checklist for school leaders planning their next stage of transformation.",
     date: "Nov 4, 2026",
     tag: "Fast Forward for School",
     image: "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=900",
   },
 ];
 
-function Eyebrow({ children, light }: { children: React.ReactNode; light?: boolean }) {
+const contactDetails = [
+  { label: "Email", value: "hello@example.org" },
+  { label: "Phone", value: "+00 000 000 0000" },
+  { label: "Address", value: "123 Placeholder Street, City, Country" },
+  { label: "Office hours", value: "Mon – Fri, 9:00 – 17:00" },
+];
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className={`text-sm font-semibold tracking-widest uppercase ${light ? "text-amber-300" : "text-amber-600"}`}>
+    <p data-reveal className="text-sm font-semibold tracking-widest text-lavender-deep uppercase">
       {children}
     </p>
   );
 }
 
-export default function Home() {
+function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <HeroCarousel slides={heroSlides} />
+    <h2 data-reveal className="mt-3 max-w-3xl font-display text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
+      {children}
+    </h2>
+  );
+}
 
-      <LoopingPanels panels={loopPanels} />
+const card = "rounded-3xl bg-white/70 ring-1 ring-ink/5 backdrop-blur-sm";
 
-      {/* About Us */}
-      <section id="about-us" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+const panels: Panel[] = [
+  {
+    id: "home",
+    label: "Home",
+    bg: "bg-ink",
+    bleed: true,
+    content: <HeroCarousel slides={heroSlides} />,
+  },
+  {
+    id: "about-us",
+    label: "About Us",
+    bg: "bg-cream",
+    content: (
+      <>
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-12">
           <div>
             <Eyebrow>About us</Eyebrow>
-            <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
-              Preparing every learner for the future — not the past.
-            </h2>
+            <Heading>Preparing every learner for the future — not the past.</Heading>
           </div>
-          <div className="space-y-4 text-lg leading-relaxed text-navy-900/75">
+          <div data-reveal className="space-y-4 text-base leading-relaxed text-ink/75 sm:text-lg">
             <p>
               {siteConfig.name} partners with schools, educators and communities to reimagine learning for a world
               shaped by technology, entrepreneurship and rapid change.
@@ -107,163 +120,160 @@ export default function Home() {
             </p>
           </div>
         </div>
-
-        <dl className="mt-16 grid gap-6 sm:grid-cols-3">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-navy-900/5">
-              <dt className="text-sm text-navy-900/60">{s.label}</dt>
-              <dd className="mt-2 font-display text-4xl font-semibold">{s.value}</dd>
+        <dl className="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-14 lg:gap-6">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              data-reveal
+              className={`rounded-3xl p-6 lg:p-8 ${["bg-lavender", "bg-mint", "bg-peach"][i]}`}
+            >
+              <dt className="text-sm text-ink/60">{s.label}</dt>
+              <dd className="mt-1 font-display text-4xl font-bold">{s.value}</dd>
             </div>
           ))}
         </dl>
-      </section>
+      </>
+    ),
+  },
+  {
+    id: "school-for-entrepreneurs",
+    label: "School for Entrepreneurs",
+    bg: "bg-lavender",
+    content: (
+      <>
+        <Eyebrow>School for Entrepreneurs</Eyebrow>
+        <Heading>Where young founders learn by building</Heading>
+        <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-2">
+          <article id="cohort-bootcamp" data-reveal className={`${card} scroll-mt-24 p-6 sm:p-8`}>
+            <h3 className="font-display text-2xl font-bold">Cohort-Based Bootcamp</h3>
+            <p className="mt-1 font-semibold text-lavender-deep">From Idea to Launch</p>
+            <p className="mt-3 text-ink/70">
+              A 12-week bootcamp where students take an idea from idea to launch, learning alongside a cohort of peers
+              and mentors who&apos;ve done it before.
+            </p>
+            <ol className="mt-6 grid grid-cols-2 gap-3">
+              {bootcampStages.map((s) => (
+                <li key={s.step} className="rounded-2xl bg-lavender p-4">
+                  <span className="text-xs font-bold text-lavender-deep">{s.step}</span>
+                  <p className="font-semibold">{s.title}</p>
+                  <p className="mt-0.5 text-sm text-ink/65">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </article>
 
-      {/* School for Entrepreneurs */}
-      <section id="school-for-entrepreneurs" className="scroll-mt-20 bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Eyebrow>School for Entrepreneurs</Eyebrow>
-          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
-            Where young founders learn by building
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-navy-900/70">
-            Practical, hands-on entrepreneurship education that turns curiosity into ventures with real-world impact.
-          </p>
-
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
-            <article id="cohort-bootcamp" className="scroll-mt-24 rounded-3xl bg-cream p-8 ring-1 ring-navy-900/5 sm:p-10">
-              <h3 className="font-display text-2xl font-semibold sm:text-3xl">Cohort-Based Bootcamp</h3>
-              <p className="mt-1 font-semibold text-amber-600">From Idea to Launch</p>
-              <p className="mt-4 text-navy-900/70">
-                A 12-week, cohort-based bootcamp where students take an idea from idea to launch — learning alongside
-                peers, guided by mentors and founders who&apos;ve done it before.
-              </p>
-              <ol className="mt-8 grid gap-4 sm:grid-cols-2">
-                {bootcampStages.map((s) => (
-                  <li key={s.step} className="rounded-2xl bg-white p-5 ring-1 ring-navy-900/5">
-                    <span className="font-display text-sm font-semibold text-amber-600">{s.step}</span>
-                    <p className="mt-1 font-semibold">{s.title}</p>
-                    <p className="mt-1 text-sm text-navy-900/65">{s.body}</p>
-                  </li>
-                ))}
-              </ol>
-            </article>
-
-            <article
-              id="manufacturing"
-              className="relative scroll-mt-24 overflow-hidden rounded-3xl bg-navy-900 p-8 text-white sm:p-10"
-            >
+          <article id="manufacturing" data-reveal className={`${card} scroll-mt-24 overflow-hidden`}>
+            <div className="relative h-40 sm:h-48">
               <Image
                 src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200"
-                alt=""
+                alt="Hands sketching a product design beside prototyping tools"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover opacity-25"
+                className="object-cover"
               />
-              <div className="relative">
-                <h3 className="font-display text-2xl font-semibold sm:text-3xl">Manufacturing</h3>
-                <p className="mt-1 font-semibold text-amber-300">From prototype to product</p>
-                <p className="mt-4 text-white/80">
-                  Great ideas need to be made. Our manufacturing track gives students the skills to design, prototype
-                  and produce physical products — responsibly and at scale.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {manufacturingPoints.map((p) => (
-                    <li key={p} className="flex gap-3">
-                      <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-amber-400" />
-                      <span className="text-white/90">{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </div>
+            </div>
+            <div className="p-6 sm:p-8">
+              <h3 className="font-display text-2xl font-bold">Manufacturing</h3>
+              <p className="mt-1 font-semibold text-lavender-deep">From prototype to product</p>
+              <ul className="mt-4 space-y-2">
+                {manufacturingPoints.map((p) => (
+                  <li key={p} className="flex gap-3 text-ink/80">
+                    <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-peach-deep" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         </div>
-      </section>
-
-      {/* Human Intelligence */}
-      <section id="human-intelligence" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      </>
+    ),
+  },
+  {
+    id: "human-intelligence",
+    label: "Human Intelligence",
+    bg: "bg-mint",
+    content: (
+      <>
         <Eyebrow>Human Intelligence</Eyebrow>
-        <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
-          The skills machines can&apos;t replace
-        </h2>
-        <p className="mt-4 max-w-2xl text-lg text-navy-900/70">
-          As AI takes on more routine work, what makes us human matters more than ever. Human Intelligence develops the
-          thinking, creativity and empathy every learner needs.
-        </p>
-
-        <div className="mt-14 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-navy-900/5 sm:p-10">
-          <div className="grid gap-10 lg:grid-cols-5">
+        <Heading>The skills machines can&apos;t replace</Heading>
+        <div data-reveal className={`${card} mt-8 p-6 sm:p-8 lg:mt-10`}>
+          <div className="grid gap-8 lg:grid-cols-5">
             <div className="lg:col-span-2">
-              <h3 className="font-display text-2xl font-semibold sm:text-3xl">Critical thinking</h3>
-              <p className="mt-4 text-navy-900/70">
-                Critical thinking is the ability to analyse information objectively and make reasoned judgements. We
-                teach students to question sources, recognise bias, evaluate evidence and build sound arguments — so
-                they can navigate misinformation and make better decisions in school and in life.
+              <h3 className="font-display text-2xl font-bold">Critical thinking</h3>
+              <p className="mt-3 text-ink/70">
+                The ability to analyse information objectively and make reasoned judgements. Students learn to question
+                sources, recognise bias, evaluate evidence and build sound arguments — so they can navigate
+                misinformation and make better decisions in school and in life.
               </p>
             </div>
-            <ol className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
+            <ol className="grid gap-3 sm:grid-cols-2 lg:col-span-3">
               {thinkingSteps.map((s, i) => (
-                <li key={s.title} className="rounded-2xl bg-cream p-5">
-                  <span className="grid size-8 place-items-center rounded-full bg-navy-900 text-sm font-semibold text-amber-400">
+                <li key={s.title} className="rounded-2xl bg-mint p-4">
+                  <span className="grid size-7 place-items-center rounded-full bg-ink text-xs font-bold text-mint">
                     {i + 1}
                   </span>
-                  <p className="mt-3 font-semibold">{s.title}</p>
-                  <p className="mt-1 text-sm text-navy-900/65">{s.body}</p>
+                  <p className="mt-2 font-semibold">{s.title}</p>
+                  <p className="mt-0.5 text-sm text-ink/65">{s.body}</p>
                 </li>
               ))}
             </ol>
           </div>
         </div>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <ul data-reveal className="mt-4 flex flex-wrap gap-2">
           {humanSkills.map((s) => (
-            <div key={s.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-navy-900/5">
-              <h3 className="font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-navy-900/65">{s.body}</p>
-            </div>
+            <li key={s} className="rounded-full bg-mint-mid px-4 py-2 text-sm font-semibold">
+              {s}
+            </li>
           ))}
-        </div>
-      </section>
-
-      {/* Fast Forward for School */}
-      <section id="fast-forward-for-school" className="scroll-mt-20 bg-navy-800 py-20 text-white lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Eyebrow light>Fast Forward for School</Eyebrow>
-          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
-            Future-ready transformation for whole schools
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-white/75">
-            A structured programme that helps school leaders and teachers modernise teaching, adopt the right
-            technology and build a culture of innovation.
-          </p>
-          <ol className="mt-14 grid gap-6 md:grid-cols-3">
-            {fastForwardSteps.map((s, i) => (
-              <li key={s.title} className="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10">
-                <span className="font-display text-4xl font-semibold text-amber-400">0{i + 1}</span>
-                <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 text-white/70">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Blogs */}
-      <section id="blogs" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "fast-forward-for-school",
+    label: "Fast Forward for School",
+    bg: "bg-peach",
+    content: (
+      <>
+        <Eyebrow>Fast Forward for School</Eyebrow>
+        <Heading>Future-ready transformation for whole schools</Heading>
+        <p data-reveal className="mt-4 max-w-2xl text-base text-ink/75 sm:text-lg">
+          A structured programme that helps school leaders and teachers modernise teaching, adopt the right technology
+          and build a culture of innovation.
+        </p>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-12 lg:gap-6">
+          {fastForwardSteps.map((s, i) => (
+            <li key={s.title} data-reveal className={`${card} p-6 lg:p-8`}>
+              <span className="font-display text-4xl font-bold text-peach-deep">0{i + 1}</span>
+              <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
+              <p className="mt-1 text-ink/70">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </>
+    ),
+  },
+  {
+    id: "blogs",
+    label: "Blogs",
+    bg: "bg-sky",
+    content: (
+      <>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Eyebrow>Blogs</Eyebrow>
-            <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">Ideas &amp; insights</h2>
+            <Heading>Ideas &amp; insights</Heading>
           </div>
-          <Link href="/blogs" className="font-semibold text-navy-700 hover:text-amber-600">
+          <Link data-reveal href="/blogs" className="font-semibold text-lavender-deep hover:underline">
             View all posts <span aria-hidden>→</span>
           </Link>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3 lg:mt-10">
           {blogPosts.map((post) => (
-            <article key={post.slug} className="group">
+            <article key={post.slug} data-reveal className={`${card} group overflow-hidden`}>
               <Link href={`/blogs/${post.slug}`} className="block">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={post.image}
                     alt=""
@@ -272,42 +282,61 @@ export default function Home() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="mt-4 text-xs font-semibold tracking-widest text-amber-600 uppercase">{post.tag}</p>
-                <h3 className="mt-2 font-display text-xl font-semibold group-hover:text-navy-700">{post.title}</h3>
-                <p className="mt-2 text-navy-900/65">{post.excerpt}</p>
-                <p className="mt-3 text-sm text-navy-900/50">{post.date}</p>
+                <div className="p-5">
+                  <p className="text-xs font-semibold tracking-widest text-lavender-deep uppercase">{post.tag}</p>
+                  <h3 className="mt-2 font-display text-lg leading-snug font-bold">{post.title}</h3>
+                  <p className="mt-2 text-sm text-ink/55">{post.date}</p>
+                </div>
               </Link>
             </article>
           ))}
         </div>
-      </section>
-
-      {/* Contact Us */}
-      <section id="contact-us" className="scroll-mt-20 bg-white py-20 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      </>
+    ),
+  },
+  {
+    id: "contact-us",
+    label: "Contact Us",
+    bg: "bg-blush",
+    content: (
+      <>
+        <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <Eyebrow>Contact us</Eyebrow>
-            <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">Let&apos;s talk</h2>
-            <p className="mt-4 max-w-md text-lg text-navy-900/70">
+            <Heading>Let&apos;s talk</Heading>
+            <p data-reveal className="mt-4 max-w-md text-base text-ink/75 sm:text-lg">
               Whether you&apos;re a school, an educator or a partner, we&apos;d love to hear from you. Book a
-              consultation using the button at the bottom of the screen, or reach us directly.
+              consultation with the button in the corner, or reach us directly.
             </p>
           </div>
-          <dl className="grid gap-6 sm:grid-cols-2">
-            {[
-              { label: "Email", value: "hello@example.org" },
-              { label: "Phone", value: "+00 000 000 0000" },
-              { label: "Address", value: "123 Placeholder Street, City, Country" },
-              { label: "Office hours", value: "Mon – Fri, 9:00 – 17:00" },
-            ].map((c) => (
-              <div key={c.label} className="rounded-2xl bg-cream p-6">
-                <dt className="text-sm text-navy-900/60">{c.label}</dt>
+          <dl className="grid gap-4 sm:grid-cols-2">
+            {contactDetails.map((c) => (
+              <div key={c.label} data-reveal className={`${card} p-5`}>
+                <dt className="text-sm text-ink/60">{c.label}</dt>
                 <dd className="mt-1 font-semibold">{c.value}</dd>
               </div>
             ))}
           </dl>
         </div>
-      </section>
-    </>
-  );
+        <footer data-reveal className="mt-12 flex flex-col gap-4 border-t border-ink/10 pt-6 text-sm text-ink/60 md:flex-row md:items-center md:justify-between">
+          <p>© {siteConfig.name}. All rights reserved.</p>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-ink">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </footer>
+      </>
+    ),
+  },
+];
+
+export default function Home() {
+  return <FullPagePanels panels={panels} />;
 }
